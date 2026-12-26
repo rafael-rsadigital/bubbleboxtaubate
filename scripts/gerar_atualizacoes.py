@@ -194,6 +194,11 @@ def main():
         for i in items[:3])
     home = re.sub(r"(<!-- ATUALIZACOES:INICIO -->).*?(<!-- ATUALIZACOES:FIM -->)",
                   lambda m: m.group(1) + "\n" + cards + "\n" + m.group(2), home, flags=re.S)
+    ig_grid = "\n".join(
+        f'                            <a href="https://www.instagram.com/bubbleboxtaubate/" target="_blank" rel="noopener" aria-label="Ver no Instagram: {html.escape(i["title"])}"><img src="{html.escape(i["image"])}" alt="{html.escape(i["title"])}" loading="lazy" class="w-full aspect-square object-cover"></a>'
+        for i in items[:6])
+    home = re.sub(r"(<!-- IG_GRID:INICIO -->).*?(<!-- IG_GRID:FIM -->)",
+                  lambda m: m.group(1) + "\n" + ig_grid + "\n" + m.group(2), home, flags=re.S)
     (ROOT / "index.html").write_text(home)
     print(f"{len(items)} atualizações geradas, sitemap com {len(urls)} URLs")
 

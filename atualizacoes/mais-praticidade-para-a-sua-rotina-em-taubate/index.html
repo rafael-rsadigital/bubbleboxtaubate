@@ -504,6 +504,11 @@
             section[aria-labelledby="localizacao-title"] .grid { gap: 28px !important; }
             .faq-item button { padding: 14px 16px !important; }
         }
+
+        @keyframes balanco-seguir { 0%,100%{transform:rotate(0)} 3%{transform:rotate(-2.5deg) scale(1.03)} 6%{transform:rotate(2.5deg) scale(1.03)} 9%{transform:rotate(-2deg)} 12%{transform:rotate(2deg)} 15%{transform:rotate(0)} }
+        .btn-seguir { animation: balanco-seguir 2.6s ease-in-out infinite; transform-origin: center; }
+        .btn-seguir:hover { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .btn-seguir { animation: none; } }
 </style>
 <style>
 :root{--primary:#542360;--primary-dark:#3a1643;--secondary:#029FA9;--soft:#F4EFF9;--aqua:#E6F6F7;--turquoise-dark:#02737C;--border:#E6E4EF;--text:#2B2430;--muted:#6B6472}
