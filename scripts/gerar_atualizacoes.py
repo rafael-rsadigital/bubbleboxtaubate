@@ -110,17 +110,25 @@ def main():
     items.sort(key=lambda i: i["date"], reverse=True)
 
     index_body = f"""<section class="hero"><div class="wrap">
-<h1>Atualizações da Bubble Box Taubaté</h1>
+<h1>Atualizações da lavanderia Bubble Box Taubaté</h1>
 <p class="lead">Promoções, dicas para cuidar das suas roupas e novidades da nossa lavanderia self-service 24 horas no Centro de Taubaté, dentro do Posto Petroval.</p>
 </div></section>
 <main class="wrap"><div class="grid">
 {chr(10).join(card(i) for i in items)}
 </div></main>"""
+    index_schema = {
+        "@context": "https://schema.org", "@type": "CollectionPage",
+        "name": "Atualizações da lavanderia Bubble Box Taubaté",
+        "url": f"{SITE}/atualizacoes/",
+        "mainEntity": {"@type": "ItemList", "itemListElement": [
+            {"@type": "ListItem", "position": n + 1, "url": f"{SITE}/atualizacoes/{i['slug']}/", "name": i["title"]}
+            for n, i in enumerate(items)]},
+    }
     (ROOT / "atualizacoes" / "index.html").write_text(shell(
         "Atualizações | Bubble Box Taubaté, lavanderia self-service 24h",
         "Promoções, dicas e novidades da Bubble Box Taubaté, lavanderia self-service 24 horas no Centro de Taubaté. Lave e seque roupas, edredons e uniformes.",
         f"{SITE}/atualizacoes/", index_body,
-        og_image=items[0]["image"] if items else None))
+        og_image=items[0]["image"] if items else None, schema=index_schema))
 
     for item in items:
         paras = "\n".join(f"<p>{html.escape(p.strip())}</p>" for p in item["body"].split("\n\n") if p.strip())
@@ -140,7 +148,14 @@ def main():
 {google}
 <a class="btn ghost" href="/atualizacoes/">Todas as atualizações</a>
 </div>
-</article>"""
+<p style="margin-top:30px">Conheça também <a href="/#como-funciona">como funciona a lavanderia self-service</a>, <a href="/#servicos">o que você pode lavar</a> e <a href="/#localizacao">onde fica a Bubble Box Taubaté</a>.</p>
+</article>
+<section class="wrap" style="padding-bottom:64px">
+<h2 style="color:var(--primary);font-size:26px">Outras atualizações</h2>
+<div class="grid" style="padding:10px 0 0">
+{chr(10).join(card(o) for o in [x for x in items if x["slug"] != item["slug"]][:3])}
+</div>
+</section>"""
         schema = {
             "@context": "https://schema.org", "@type": "BlogPosting",
             "headline": item["title"], "datePublished": item["date"],
