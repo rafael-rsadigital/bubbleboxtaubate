@@ -477,7 +477,34 @@
             section[aria-labelledby="educacional-title"] img.ds-image { height: 440px; max-width: 280px; }
         }
 
-    </style>
+    
+        /* Compactação mobile: cards e seções mais enxutos */
+        @media (max-width: 767px) {
+            main > section { padding-top: 2.5rem !important; padding-bottom: 2.5rem !important; }
+            section[aria-labelledby="hero-title"] { padding-top: 1.75rem !important; padding-bottom: 2rem !important; }
+            .ds-h2 { font-size: 28px !important; }
+            /* Faixa de benefícios: 2 colunas compactas */
+            main > section:nth-of-type(2) .grid { grid-template-columns: repeat(2,1fr) !important; gap: 12px !important; }
+            main > section:nth-of-type(2) .grid > div { padding: 12px !important; gap: 8px !important; }
+            main > section:nth-of-type(2) .w-12 { width: 40px !important; height: 40px !important; }
+            main > section:nth-of-type(2) h3 { font-size: 13.5px !important; line-height: 1.25; }
+            main > section:nth-of-type(2) p { font-size: 11px !important; line-height: 1.35; }
+            /* Cards em geral */
+            .ds-card { padding: 16px !important; }
+            .steps-connector { gap: 14px !important; }
+            section[aria-labelledby="servicos-title"] .grid { gap: 12px !important; }
+            section[aria-labelledby="servicos-title"] .ds-card { padding: 14px 10px !important; }
+            section[aria-labelledby="servicos-title"] .ds-card > div { padding: 8px !important; margin-bottom: 8px !important; }
+            section[aria-labelledby="servicos-title"] .ds-card svg { width: 24px !important; height: 24px !important; }
+            section[aria-labelledby="servicos-title"] .ds-card h3 { font-size: 14px !important; }
+            section[aria-labelledby="diferenciais-title"] .grid { gap: 14px !important; }
+            section[aria-labelledby="diferenciais-title"] .ds-card > div { width: 40px !important; height: 40px !important; margin-bottom: 10px !important; }
+            section[aria-labelledby="unidade-title"] .grid { gap: 28px !important; }
+            section[aria-labelledby="educacional-title"] .grid,
+            section[aria-labelledby="localizacao-title"] .grid { gap: 28px !important; }
+            .faq-item button { padding: 14px 16px !important; }
+        }
+</style>
 <style>
 :root{--primary:#542360;--primary-dark:#3a1643;--secondary:#029FA9;--soft:#F4EFF9;--aqua:#E6F6F7;--turquoise-dark:#02737C;--border:#E6E4EF;--text:#2B2430;--muted:#6B6472}
 *{box-sizing:border-box}body{margin:0;padding-top:80px;font-family:Poppins,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.65}@media(min-width:640px){body{padding-top:96px}}
