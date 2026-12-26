@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Gera /atualizacoes/, páginas individuais, seção da home e sitemap a partir de atualizacoes/dados.json.
+
+Sincronização: ler as postagens LIVE do Perfil da Empresa pelo sistema RSA,
+acrescentar as novas em dados.json (mais recentes primeiro) e rodar este script.
+"""
+import html
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SITE = "https://www.bubbleboxtaubate.com.br"
+WHATS = "https://wa.me/5512992228266?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+a+Bubble+Box+Taubat%C3%A9."
+MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"]
+
+def data_br(iso):
+    a, m, d = iso.split("-")
+    return f"{int(d)} de {MESES[int(m)-1]} de {a}"
+
+CSS = """
+:root{--primary:#542360;--primary-dark:#3a1643;--secondary:#029FA9;--soft:#F7F8FC;--border:#E6E4EF;--text:#2B2430;--muted:#6B6472}
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.65}
+a{color:var(--primary);text-decoration:none}a:hover{color:var(--secondary)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+header img{height:56px;width:auto}
+nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:500;font-size:15px}
+.hero{background:var(--soft);padding:56px 0 40px}
+h1{font-family:'Bebas Neue',Poppins,sans-serif;font-weight:400;letter-spacing:.5px;color:var(--primary);font-size:clamp(38px,6vw,58px);line-height:1.05;margin:0 0 12px}
+.lead{color:var(--muted);max-width:720px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;padding:44px 0 64px}
+.card{border:1px solid var(--border);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 14px 34px rgba(84,35,96,.14);transform:translateY(-3px)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--soft)}
+.card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card time{font-size:13px;color:var(--secondary);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.card h2{font-size:19px;line-height:1.35;margin:0;color:var(--primary-dark)}
+.card p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.badge{display:inline-block;background:var(--secondary);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;width:fit-content}
+article{max-width:780px;margin:0 auto;padding:44px 20px 64px}
+article img.hero-img{width:100%;border-radius:22px;margin:22px 0;display:block}
+article time{color:var(--secondary);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.4px}
+article p{margin:0 0 18px;font-size:17px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;background:var(--primary);color:#fff;font-weight:700;padding:14px 26px;border-radius:14px}
+.btn:hover{background:var(--secondary);color:#fff}
+.btn.ghost{background:#fff;color:var(--primary);border:2px solid var(--primary)}
+.crumb{font-size:14px;color:var(--muted);margin-bottom:14px}
+footer{background:var(--primary);color:#fff;padding:44px 0;margin-top:0}
+footer a{color:#fff}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:640px){nav{gap:14px;font-size:14px}header img{height:44px}}
+"""
+
+def shell(title, description, canonical, body, og_image=None, schema=None):
+    og = f'<meta property="og:image" content="{html.escape(og_image)}">' if og_image else ""
+    ld = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' if schema else ""
+    return f"""<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(description)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="{canonical}">
+<meta name="theme-color" content="#542360">
+<link rel="icon" href="/favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(description)}">
+<meta property="og:url" content="{canonical}">
+{og}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+{ld}
+</head>
+<body>
+<header><div class="wrap">
+<a href="/" aria-label="Bubble Box Taubaté - Página inicial"><img src="/images/logotipo-bubble-box-taubate.png" alt="Logotipo Bubble Box Taubaté"></a>
+<nav aria-label="Navegação principal">
+<a href="/#como-funciona">Como funciona</a>
+<a href="/#servicos">Serviços</a>
+<a href="/atualizacoes/">Atualizações</a>
+<a href="/#localizacao">Localização</a>
+<a href="{WHATS}" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+</div></header>
+{body}
+<footer><div class="wrap">
+<div><strong>Bubble Box Taubaté</strong><br>Av. Juscelino Kubitschek de Oliveira, 701, Anexo, Centro, Taubaté/SP<br>Dentro do Posto Petroval, aberta 24 horas</div>
+<div><a href="/">Início</a> · <a href="/atualizacoes/">Atualizações</a> · <a href="https://www.instagram.com/bubbleboxtaubate/" target="_blank" rel="noopener">Instagram</a></div>
+</div></footer>
+</body>
+</html>
+"""
+
+def card(item):
+    badge = '<span class="badge">Promoção</span>' if item.get("topicType") == "OFFER" else ""
+    return f"""<a class="card" href="/atualizacoes/{item['slug']}/">
+<img src="{html.escape(item['image'])}" alt="{html.escape(item['title'])}" loading="lazy">
+<div class="body">{badge}<time datetime="{item['date']}">{data_br(item['date'])}</time>
+<h2>{html.escape(item['title'])}</h2><p>{html.escape(item['excerpt'])}</p></div></a>"""
+
+def main():
+    items = json.loads((ROOT / "atualizacoes" / "dados.json").read_text())
+    items.sort(key=lambda i: i["date"], reverse=True)
+
+    index_body = f"""<section class="hero"><div class="wrap">
+<h1>Atualizações da Bubble Box Taubaté</h1>
+<p class="lead">Promoções, dicas para cuidar das suas roupas e novidades da nossa lavanderia self-service 24 horas no Centro de Taubaté, dentro do Posto Petroval.</p>
+</div></section>
+<main class="wrap"><div class="grid">
+{chr(10).join(card(i) for i in items)}
+</div></main>"""
+    (ROOT / "atualizacoes" / "index.html").write_text(shell(
+        "Atualizações | Bubble Box Taubaté, lavanderia self-service 24h",
+        "Promoções, dicas e novidades da Bubble Box Taubaté, lavanderia self-service 24 horas no Centro de Taubaté. Lave e seque roupas, edredons e uniformes.",
+        f"{SITE}/atualizacoes/", index_body,
+        og_image=items[0]["image"] if items else None))
+
+    for item in items:
+        paras = "\n".join(f"<p>{html.escape(p.strip())}</p>" for p in item["body"].split("\n\n") if p.strip())
+        offer = ""
+        if item.get("topicType") == "OFFER" and item.get("offerUntil"):
+            offer = f'<p><span class="badge">Promoção válida até {data_br(item["offerUntil"])}</span></p>'
+        google = f'<a class="btn ghost" href="{html.escape(item["googleUrl"])}" target="_blank" rel="noopener">Ver no Google</a>' if item.get("googleUrl") else ""
+        body = f"""<article>
+<div class="crumb"><a href="/">Início</a> › <a href="/atualizacoes/">Atualizações</a></div>
+<time datetime="{item['date']}">{data_br(item['date'])}</time>
+<h1>{html.escape(item['title'])}</h1>
+{offer}
+<img class="hero-img" src="{html.escape(item['image'])}" alt="{html.escape(item['title'])}">
+{paras}
+<div class="cta">
+<a class="btn" href="{WHATS}" target="_blank" rel="noopener">Falar no WhatsApp</a>
+{google}
+<a class="btn ghost" href="/atualizacoes/">Todas as atualizações</a>
+</div>
+</article>"""
+        schema = {
+            "@context": "https://schema.org", "@type": "BlogPosting",
+            "headline": item["title"], "datePublished": item["date"],
+            "image": item["image"], "description": item["excerpt"],
+            "mainEntityOfPage": f"{SITE}/atualizacoes/{item['slug']}/",
+            "author": {"@type": "Organization", "name": "Bubble Box Taubaté"},
+            "publisher": {"@type": "Organization", "name": "Bubble Box Taubaté"},
+        }
+        page_dir = ROOT / "atualizacoes" / item["slug"]
+        page_dir.mkdir(parents=True, exist_ok=True)
+        (page_dir / "index.html").write_text(shell(
+            f"{item['title']} | Bubble Box Taubaté", item["excerpt"][:155],
+            f"{SITE}/atualizacoes/{item['slug']}/", body,
+            og_image=item["image"], schema=schema))
+
+    urls = [(f"{SITE}/", items[0]["date"] if items else None), (f"{SITE}/atualizacoes/", items[0]["date"] if items else None)]
+    urls += [(f"{SITE}/atualizacoes/{i['slug']}/", i["date"]) for i in items]
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for url, lastmod in urls:
+        sitemap.append(f"  <url><loc>{url}</loc>" + (f"<lastmod>{lastmod}</lastmod>" if lastmod else "") + "</url>")
+    sitemap.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n")
+
+    home = (ROOT / "index.html").read_text()
+    cards = "\n".join(
+        f"""<a href="/atualizacoes/{i['slug']}/" class="block bg-white border border-border rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-all">
+<img src="{html.escape(i['image'])}" alt="{html.escape(i['title'])}" loading="lazy" class="w-full aspect-[4/3] object-cover">
+<div class="p-6"><p class="text-sm font-semibold" style="color:#029FA9">{data_br(i['date'])}</p>
+<h3 class="text-lg font-bold mt-1" style="color:#3a1643">{html.escape(i['title'])}</h3>
+<p class="ds-body mt-2">{html.escape(i['excerpt'])}</p></div></a>"""
+        for i in items[:3])
+    home = re.sub(r"(<!-- ATUALIZACOES:INICIO -->).*?(<!-- ATUALIZACOES:FIM -->)",
+                  lambda m: m.group(1) + "\n" + cards + "\n" + m.group(2), home, flags=re.S)
+    (ROOT / "index.html").write_text(home)
+    print(f"{len(items)} atualizações geradas, sitemap com {len(urls)} URLs")
+
+if __name__ == "__main__":
+    main()
