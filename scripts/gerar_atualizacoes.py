@@ -23,7 +23,7 @@ CSS = """
 *{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.65}
 a{color:var(--primary);text-decoration:none}a:hover{color:var(--secondary)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-header{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--primary),var(--secondary),#FFD400,var(--secondary),var(--primary)) 1;background:#fff;position:sticky;top:0;z-index:10}
+header{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--primary),var(--secondary),var(--primary)) 1;background:#fff;position:sticky;top:0;z-index:10}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
 header img{height:56px;width:auto}
 nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:500;font-size:15px}
@@ -33,7 +33,7 @@ h1{font-family:'Bebas Neue',Poppins,sans-serif;font-weight:400;letter-spacing:.5
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;padding:44px 0 64px}
 .card{border:1px solid var(--border);border-top:4px solid rgba(84,35,96,.35);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s}
 .card:hover{box-shadow:0 14px 34px rgba(84,35,96,.14);transform:translateY(-3px)}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--soft)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:linear-gradient(120deg,var(--soft),#fff 48%,var(--aqua))}
 .card .body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card time{font-size:13px;color:var(--secondary);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
 .card h2{font-size:19px;line-height:1.35;margin:0;color:var(--primary-dark)}

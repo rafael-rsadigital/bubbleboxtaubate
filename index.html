@@ -547,7 +547,7 @@
             position: absolute;
             left: 0; right: 0; bottom: -1px;
             height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--secondary), var(--primary));
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--primary));
         }
         #main-header nav a:hover { color: var(--secondary) !important; }
 
@@ -607,8 +607,8 @@
             color: #FFFFFF;
         }
         main > section:nth-of-type(2) > div > div > div:nth-child(even) .bg-primary\/10 {
-            background: rgba(255, 212, 0, 0.24);
-            color: #FFE873;
+            background: rgba(127, 227, 234, 0.22);
+            color: #A9F0F5;
         }
 
         /* Fundos alternados tingidos, sem cinza monocor */
@@ -687,6 +687,24 @@
             background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 52%, #04454B 115%);
         }
         footer.bg-primary h3, footer.bg-primary h4 { color: #7FE3EA !important; }
+        footer.bg-primary .text-white\/50 { color: rgba(255, 255, 255, 0.72) !important; }
+        footer.bg-primary a.text-secondary { color: #7FE3EA !important; }
+        section[aria-labelledby="horario-title"] .text-secondary { color: #7FE3EA !important; }
+        section[aria-labelledby="atualizacoes-title"] img {
+            object-fit: contain;
+            background: var(--gradient-soft);
+        }
+        section[aria-labelledby="educacional-title"] img.ds-image {
+            width: auto;
+            max-width: 320px;
+            height: 520px;
+            object-fit: cover;
+            border: 5px solid #FFFFFF;
+            box-shadow: 16px 16px 0 rgba(84, 35, 96, 0.16), -12px -12px 0 rgba(2, 159, 169, 0.20), 0 24px 44px rgba(58, 22, 67, 0.16);
+        }
+        @media (max-width: 767px) {
+            section[aria-labelledby="educacional-title"] img.ds-image { height: 440px; max-width: 280px; }
+        }
 
     </style>
 </head>
