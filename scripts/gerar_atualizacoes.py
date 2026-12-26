@@ -20,13 +20,9 @@ def data_br(iso):
 
 CSS = """
 :root{--primary:#542360;--primary-dark:#3a1643;--secondary:#029FA9;--soft:#F4EFF9;--aqua:#E6F6F7;--turquoise-dark:#02737C;--border:#E6E4EF;--text:#2B2430;--muted:#6B6472}
-*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.65}
+*{box-sizing:border-box}body{margin:0;padding-top:80px;font-family:Poppins,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.65}@media(min-width:640px){body{padding-top:96px}}
 a{color:var(--primary);text-decoration:none}a:hover{color:var(--secondary)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-header{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--primary),var(--secondary),var(--primary)) 1;background:#fff;position:sticky;top:0;z-index:10}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
-header img{height:56px;width:auto}
-nav{display:flex;gap:22px;flex-wrap:wrap;font-weight:500;font-size:15px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}@media(min-width:1024px){.wrap{padding:0 40px}}
 .hero{background:radial-gradient(circle at 90% 15%,rgba(2,159,169,.16) 0 80px,transparent 81px),radial-gradient(circle at 8% 90%,rgba(84,35,96,.10) 0 56px,transparent 57px),linear-gradient(120deg,var(--soft),#fff 48%,var(--aqua));padding:56px 0 40px}
 h1{font-family:'Bebas Neue',Poppins,sans-serif;font-weight:400;letter-spacing:.5px;color:var(--primary);background:linear-gradient(100deg,var(--primary-dark) 10%,var(--primary) 45%,var(--turquoise-dark) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:clamp(38px,6vw,58px);line-height:1.05;margin:0 0 12px}
 .lead{color:var(--muted);max-width:720px;margin:0}
@@ -41,7 +37,7 @@ h1{font-family:'Bebas Neue',Poppins,sans-serif;font-weight:400;letter-spacing:.5
 .card:nth-child(even){border-top-color:rgba(2,159,169,.55)}
 .badge{display:inline-block;background:linear-gradient(120deg,var(--primary),var(--turquoise-dark));color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;width:fit-content}
 article{max-width:780px;margin:0 auto;padding:44px 20px 64px}
-article img.hero-img{width:100%;border-radius:22px;margin:22px 0;display:block}
+article img.hero-img{width:100%;max-height:640px;object-fit:contain;background:linear-gradient(120deg,var(--soft),#fff 48%,var(--aqua));border:5px solid #fff;box-shadow:16px 16px 0 rgba(2,159,169,.20),-12px -12px 0 rgba(84,35,96,.14),0 24px 44px rgba(58,22,67,.16);border-radius:20px;margin:26px 0;display:block}
 article time{color:var(--secondary);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.4px}
 article p{margin:0 0 18px;font-size:17px}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
@@ -49,10 +45,26 @@ article p{margin:0 0 18px;font-size:17px}
 .btn:hover{background:var(--secondary);color:#fff}
 .btn.ghost{background:#fff;color:var(--turquoise-dark);border:2px solid var(--secondary)}
 .crumb{font-size:14px;color:var(--muted);margin-bottom:14px}
-footer{background:linear-gradient(135deg,var(--primary-dark),var(--primary) 52%,#04454B 115%);color:#fff;padding:44px 0;margin-top:0}
-footer a{color:#fff}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:640px){nav{gap:14px;font-size:14px}header img{height:44px}.grid{grid-template-columns:1fr;gap:16px;padding:28px 0 44px}.card{flex-direction:row}.card img{width:112px;aspect-ratio:3/4;flex-shrink:0;align-self:stretch;height:auto}.card .body{padding:14px 16px}.card p{display:none}.card h2{font-size:16px}.card time{font-size:11px}}
+@media(max-width:640px){.grid{grid-template-columns:1fr;gap:16px;padding:28px 0 44px}.card{flex-direction:row}.card img{width:112px;aspect-ratio:3/4;flex-shrink:0;align-self:stretch;height:auto}.card .body{padding:14px 16px}.card p{display:none}.card h2{font-size:16px}.card time{font-size:11px}}
 """
+
+# Header, rodapé, estilo e config do Tailwind vêm da home, para as páginas
+# de atualizações ficarem idênticas e acompanharem qualquer mudança nela.
+_HOME = (ROOT / "index.html").read_text()
+def _trecho(padrao):
+    m = re.search(padrao, _HOME, re.S)
+    return m.group(0) if m else ""
+HOME_TAILWIND = _trecho(r"<script>\s*tailwind\.config.*?</script>")
+HOME_STYLE = _trecho(r"<style>.*?</style>")
+HOME_HEADER = _trecho(r'<header id="main-header".*?</header>').replace('href="#', 'href="/#')
+HOME_FOOTER = _trecho(r"<footer.*?</footer>").replace('href="#', 'href="/#')
+MENU_SCRIPT = """<script>
+const header=document.getElementById('main-header');
+window.addEventListener('scroll',()=>{header.classList.toggle('scrolled-header',window.scrollY>50)});
+const btn=document.getElementById('mobile-menu-btn'),nav=document.getElementById('mobile-navigation');
+btn.addEventListener('click',()=>{const open=nav.classList.toggle('hidden')===false;btn.setAttribute('aria-expanded',open);document.getElementById('menu-icon-open').classList.toggle('hidden',open);document.getElementById('menu-icon-close').classList.toggle('hidden',!open)});
+</script>"""
+
 
 def shell(title, description, canonical, body, og_image=None, schema=None):
     og = f'<meta property="og:image" content="{html.escape(og_image)}">' if og_image else ""
@@ -76,25 +88,17 @@ def shell(title, description, canonical, body, og_image=None, schema=None):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+{HOME_TAILWIND}
+{HOME_STYLE}
 <style>{CSS}</style>
 {ld}
 </head>
-<body>
-<header><div class="wrap">
-<a href="/" aria-label="Bubble Box Taubaté - Página inicial"><img src="/images/logotipo-bubble-box-taubate.png" alt="Logotipo Bubble Box Taubaté"></a>
-<nav aria-label="Navegação principal">
-<a href="/#como-funciona">Como funciona</a>
-<a href="/#servicos">Serviços</a>
-<a href="/atualizacoes/">Atualizações</a>
-<a href="/#localizacao">Localização</a>
-<a href="{WHATS}" target="_blank" rel="noopener">WhatsApp</a>
-</nav>
-</div></header>
+<body class="bg-white text-text font-sans antialiased">
+{HOME_HEADER}
 {body}
-<footer><div class="wrap">
-<div><strong>Bubble Box Taubaté</strong><br>Av. Juscelino Kubitschek de Oliveira, 701, Anexo, Centro, Taubaté/SP<br>Dentro do Posto Petroval, aberta 24 horas</div>
-<div><a href="/">Início</a> · <a href="/atualizacoes/">Atualizações</a> · <a href="https://www.instagram.com/bubbleboxtaubate/" target="_blank" rel="noopener">Instagram</a></div>
-</div></footer>
+{HOME_FOOTER}
+{MENU_SCRIPT}
 </body>
 </html>
 """
