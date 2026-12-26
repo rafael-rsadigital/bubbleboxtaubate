@@ -692,7 +692,26 @@
         section[aria-labelledby="horario-title"] .text-secondary { color: #7FE3EA !important; }
         section[aria-labelledby="atualizacoes-title"] img {
             object-fit: contain;
+            aspect-ratio: 4 / 5;
             background: var(--gradient-soft);
+        }
+        /* Atualizações no mobile: miniatura lateral, sem rolagem extensa */
+        @media (max-width: 767px) {
+            section[aria-labelledby="atualizacoes-title"] .grid { gap: 16px; }
+            section[aria-labelledby="atualizacoes-title"] a {
+                display: flex;
+                align-items: stretch;
+            }
+            section[aria-labelledby="atualizacoes-title"] img {
+                width: 112px;
+                aspect-ratio: 3 / 4;
+                flex-shrink: 0;
+                align-self: stretch;
+                height: auto;
+            }
+            section[aria-labelledby="atualizacoes-title"] a > div { padding: 16px; }
+            section[aria-labelledby="atualizacoes-title"] a p.ds-body { display: none; }
+            section[aria-labelledby="atualizacoes-title"] a h3 { font-size: 16px; line-height: 1.35; }
         }
         section[aria-labelledby="educacional-title"] img.ds-image {
             width: auto;
