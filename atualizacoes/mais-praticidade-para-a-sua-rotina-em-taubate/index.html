@@ -343,22 +343,22 @@
         }
 
         /* Faixa de destaques: bloco degradê roxo -> turquesa */
-        main > section:nth-of-type(2) {
+        main > section.destaques-faixa {
             background: var(--gradient-brand);
             border: none;
         }
-        main > section:nth-of-type(2) .bg-background-soft {
+        main > section.destaques-faixa .bg-background-soft {
             background: rgba(255, 255, 255, 0.10);
             border-color: rgba(255, 255, 255, 0.22);
             backdrop-filter: blur(4px);
         }
-        main > section:nth-of-type(2) h3 { color: #FFFFFF !important; }
-        main > section:nth-of-type(2) p { color: rgba(255, 255, 255, 0.82) !important; }
-        main > section:nth-of-type(2) .bg-primary\/10 {
+        main > section.destaques-faixa h3 { color: #FFFFFF !important; }
+        main > section.destaques-faixa p { color: rgba(255, 255, 255, 0.82) !important; }
+        main > section.destaques-faixa .bg-primary\/10 {
             background: rgba(255, 255, 255, 0.16);
             color: #FFFFFF;
         }
-        main > section:nth-of-type(2) > div > div > div:nth-child(even) .bg-primary\/10 {
+        main > section.destaques-faixa > div > div > div:nth-child(even) .bg-primary\/10 {
             background: rgba(127, 227, 234, 0.22);
             color: #A9F0F5;
         }
@@ -491,11 +491,11 @@
             section[aria-labelledby="hero-title"] { padding-top: 1.75rem !important; padding-bottom: 2rem !important; }
             .ds-h2 { font-size: 28px !important; }
             /* Faixa de benefícios: 2 colunas compactas */
-            main > section:nth-of-type(2) .grid { grid-template-columns: repeat(2,1fr) !important; gap: 12px !important; }
-            main > section:nth-of-type(2) .grid > div { padding: 12px !important; gap: 8px !important; }
-            main > section:nth-of-type(2) .w-12 { width: 40px !important; height: 40px !important; }
-            main > section:nth-of-type(2) h3 { font-size: 13.5px !important; line-height: 1.25; }
-            main > section:nth-of-type(2) p { font-size: 11px !important; line-height: 1.35; }
+            main > section.destaques-faixa .grid { grid-template-columns: repeat(2,1fr) !important; gap: 12px !important; }
+            main > section.destaques-faixa .grid > div { padding: 12px !important; gap: 8px !important; }
+            main > section.destaques-faixa .w-12 { width: 40px !important; height: 40px !important; }
+            main > section.destaques-faixa h3 { font-size: 13.5px !important; line-height: 1.25; }
+            main > section.destaques-faixa p { font-size: 11px !important; line-height: 1.35; }
             /* Cards em geral */
             .ds-card { padding: 16px !important; }
             .steps-connector { gap: 14px !important; }
