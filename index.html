@@ -824,7 +824,8 @@
 
         <!-- BANNER PROMOCIONAL (configurável: preço/texto abaixo; para desativar, remova esta seção) -->
         <section aria-label="Promoção" style="background:linear-gradient(100deg,#3a1643,#542360 45%,#01707a);color:#fff">
-            <p style="margin:0;text-align:center;padding:12px 16px;font-size:15px"><span style="color:#FFD400">✦</span> <strong style="letter-spacing:1px">OFERTA ESPECIAL</strong> <strong style="color:#FFD400;font-size:19px">R$ 15,00</strong> por ciclo de lavagem ou secagem</p>
+            <p class="promo-banner" style="margin:0;text-align:center;padding:12px 16px;font-size:15px"><span class="promo-blink"><span style="color:#FFD400">✦</span> <strong style="letter-spacing:1px">OFERTA ESPECIAL</strong></span> <span class="promo-rest"><strong style="color:#FFD400;font-size:19px">R$ 15,00</strong> por ciclo de lavagem ou secagem</span></p>
+            <style>@media (max-width:767px){.promo-banner{padding:8px 12px !important;font-size:13.5px !important;line-height:1.35}.promo-blink{display:block;animation:promo-pisca 1.2s ease-in-out infinite}.promo-rest{display:block}.promo-rest strong{font-size:16px !important}}@keyframes promo-pisca{0%,100%{opacity:1}50%{opacity:.25}}</style>
         </section>
 
         <!-- HERO SECTION -->
@@ -838,16 +839,16 @@
                         <p class="text-xl md:text-2xl font-bold text-primary mb-4 md:mb-6">Bubble Box Taubaté: sua lavanderia self-service dentro do Posto Petroval.</p>
 
                         <p class="ds-body mb-6 md:mb-8 mx-auto md:mx-0 text-text-light">
-                            Lave e seque roupas do dia a dia e peças volumosas com sabão OMO e amaciante Comfort inclusos em cada ciclo. Praticidade, conforto e economia para cuidar das suas roupas a qualquer hora.
+                            Lave ou seque por apenas R$ 15,00 por ciclo, em condição promocional, com sabão OMO e amaciante Comfort inclusos. Lavanderia self-service no Centro de Taubaté, dentro do Posto Petroval, com estacionamento gratuito e aberta 24 horas.
                         </p>
 
                         <!-- Botões de Ação -->
                         <div class="flex flex-col xs:flex-row items-center justify-center md:justify-start gap-4">
-                            <a href="https://wa.me/5512992228266?text=Ol%C3%A1%21+Gostaria+de+saber+mais+sobre+a+Bubble+Box+Taubat%C3%A9."
+                            <a href="https://maps.app.goo.gl/o8c2Vo4LyjSKbAnW8"
                                target="_blank"
                                rel="noopener noreferrer"
                                class="ds-button-primary w-full xs:w-auto">
-                                <span class="mr-2">Falar no WhatsApp</span>
+                                <span>Ir até a lavanderia</span>
                             </a>
                             <a href="https://www.instagram.com/bubbleboxtaubate/"
                                target="_blank"
@@ -1801,5 +1802,23 @@
             });
         });
     </script>
+
+        <!-- POPUP PROMOÇÃO (para desativar, remova este bloco) -->
+        <div id="promo-popup" style="display:none;position:fixed;inset:0;background:rgba(20,8,28,.72);z-index:9999;align-items:center;justify-content:center;padding:20px">
+            <div style="position:relative;max-width:420px;width:100%">
+                <button type="button" id="promo-popup-close" aria-label="Fechar" style="position:absolute;top:-14px;right:-14px;width:38px;height:38px;border-radius:50%;border:none;background:#fff;color:#3a1643;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:2">×</button>
+                <a href="https://maps.app.goo.gl/o8c2Vo4LyjSKbAnW8" target="_blank" rel="noopener noreferrer">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipMEugKor3eAxQaNrvfDyleUrCdgsx7vaNRdX1KE" alt="Promoção Bubble Box Taubaté: lavar ou secar por R$ 15,00" style="width:100%;border-radius:18px;display:block;box-shadow:0 24px 60px rgba(0,0,0,.45)">
+                </a>
+            </div>
+        </div>
+        <script>
+        (function(){var p=document.getElementById('promo-popup');if(!p)return;
+        setTimeout(function(){p.style.display='flex';},3000);
+        function fechar(){p.style.display='none';}
+        document.getElementById('promo-popup-close').addEventListener('click',fechar);
+        p.addEventListener('click',function(e){if(e.target===p)fechar();});
+        })();
+        </script>
 </body>
 </html>
